@@ -1,18 +1,44 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Mail, MapPin, LogOut } from "lucide-react";import { FOOTER_LINKS } from "@/lib/constants";
+import { Mail, MapPin, LogOut } from "lucide-react";
+import { FOOTER_LINKS } from "@/lib/constants";
 import Link from "next/link";
 import Image from "next/image";
 import { useAuth } from "@/lib/auth-context";
 import Button from "@/components/ui/Button";
 import JoinAsProfessionalButton from "@/components/auth/JoinAsProfessionalButton";
 
+const LEGAL_LINKS = [
+  {
+    label: "Terms & Conditions",
+    href: "/terms-of-service",
+  },
+  {
+    label: "Privacy Policy",
+    href: "/privacy-policy",
+  },
+  {
+    label: "Cookie Policy",
+    href: "/cookie-policy",
+  },
+  {
+    label: "Refund & Cancellation",
+    href: "/refund-cancellation",
+  },
+  {
+    label: "Disclaimer",
+    href: "/disclaimer",
+  },
+];
+
 export default function Footer() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterStatus, setNewsletterStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+
+  const { user, signInWithGoogle, logout } = useAuth();
 
   const handleNewsletterSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,7 +74,6 @@ export default function Footer() {
       setNewsletterStatus("error");
     }
   };
-  const { user, profile, signInWithGoogle, logout, authLoading } = useAuth();
 
   const handleSignIn = async () => {
     await signInWithGoogle();
@@ -175,7 +200,6 @@ export default function Footer() {
             </h4>
 
             <ul className="space-y-3">
-
               {/* Hire Professional */}
               {!user && (
                 <li>
@@ -223,7 +247,7 @@ export default function Footer() {
             </h4>
 
             <ul className="space-y-3 mb-8">
-              {FOOTER_LINKS.legal.map((link) => (
+              {LEGAL_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -279,6 +303,7 @@ export default function Footer() {
                   value={newsletterEmail}
                   onChange={(e) => {
                     setNewsletterEmail(e.target.value);
+
                     if (newsletterStatus !== "idle") {
                       setNewsletterStatus("idle");
                     }
@@ -318,7 +343,7 @@ export default function Footer() {
               )}
             </div>
           </div>
-</div>
+        </div>
 
         {/* Copyright */}
         <div className="mt-12 pt-8 border-t border-white/10 text-center">
