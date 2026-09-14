@@ -49,7 +49,7 @@ export default function Navbar() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-sm font-semibold text-secondary-text hover:text-navy transition-colors"
+                className="text-sm font-semibold text-navy hover:text-accent transition-colors"
               >
                 {link.label}
               </Link>
@@ -81,15 +81,6 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={handleSignIn}
-                  isLoading={authLoading}
-                  disabled={authLoading}
-                >
-                  {authLoading ? "Signing in..." : "Sign In"}
-                </Button>
                 <Link href="/hire-professional">
                   <Button variant="primary" size="sm">Hire Professional</Button>
                 </Link>

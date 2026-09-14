@@ -175,37 +175,6 @@ export default function Footer() {
             </h4>
 
             <ul className="space-y-3">
-              {/* Sign In / Dashboard */}
-              <li>
-                {user ? (
-                  profile ? (
-                    <Link
-                      href="/professional/dashboard"
-                      className="text-sm text-white/60 hover:text-accent transition-colors"
-                    >
-                      Dashboard
-                    </Link>
-                  ) : (
-                    <Link
-                      href="/hire-professional"
-                      className="text-sm text-white/60 hover:text-accent transition-colors"
-                    >
-                      Hire Professional
-                    </Link>
-                  )
-                ) : (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleSignIn}
-                    isLoading={authLoading}
-                    disabled={authLoading}
-                    className="!h-auto !min-h-0 !w-auto !p-0 !bg-transparent !border-0 !shadow-none !text-sm !font-normal !text-white/60 hover:!bg-transparent hover:!border-transparent hover:!shadow-none hover:!text-accent focus:!bg-transparent"
-                  >
-                    {authLoading ? "Signing in..." : "Sign In"}
-                  </Button>
-                )}
-              </li>
 
               {/* Hire Professional */}
               {!user && (
