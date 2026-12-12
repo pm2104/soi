@@ -224,7 +224,7 @@ export const FOOTER_LINKS = {
   social: [
     { label: "LinkedIn", href: "#" },
     { label: "Twitter", href: "#" },
-    { label: "Instagram", href: "#" },
+    { label: "Instagram", href: "https://www.instagram.com/soiglobal.in?bqrl=Z283dDc1ZnN4N25k" },
     { label: "Facebook", href: "#" },
   ],
 };
