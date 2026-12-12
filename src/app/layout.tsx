@@ -1,6 +1,8 @@
+
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import { AuthProvider } from "@/lib/auth-context";
+import Chatbot from "@/components/chatbot/Chatbot";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -38,7 +40,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={manrope.variable}>
       <body className="font-manrope">
-        <AuthProvider>{children}</AuthProvider>
+        <AuthProvider>
+          {children}
+          <Chatbot />
+        </AuthProvider>
       </body>
     </html>
   );
